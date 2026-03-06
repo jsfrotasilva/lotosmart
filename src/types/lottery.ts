@@ -1,8 +1,5 @@
-/**
- * LotoSmart - Tipos do Sistema de Loterias
- */
+// Tipos para o sistema de loterias
 
-// Tipos de loterias suportadas
 export type LotteryType = 
   | 'megasena' 
   | 'lotofacil' 
@@ -13,7 +10,6 @@ export type LotteryType =
   | 'diadesorte' 
   | 'supersete';
 
-// Configuração de cada loteria
 export interface LotteryConfig {
   id: LotteryType;
   name: string;
@@ -30,14 +26,6 @@ export interface LotteryConfig {
   price: number;
 }
 
-// Premiação
-export interface Prize {
-  faixa: string;
-  winners: number;
-  value: number;
-}
-
-// Resultado de uma loteria
 export interface LotteryResult {
   id: string;
   lottery: LotteryType;
@@ -47,14 +35,19 @@ export interface LotteryResult {
   prizes: Prize[];
   accumulated: boolean;
   accumulatedValue: number;
-  nextDrawDate?: string;
-  nextDrawValue?: number;
+  nextDrawDate: string;
+  nextDrawValue: number;
   secondDraw?: number[]; // Para Dupla Sena
   teamOfHeart?: string; // Para Timemania
   luckyMonth?: string; // Para Dia de Sorte
 }
 
-// Jogo do usuário
+export interface Prize {
+  faixa: string;
+  winners: number;
+  value: number;
+}
+
 export interface UserGame {
   id: string;
   lottery: LotteryType;
@@ -64,9 +57,27 @@ export interface UserGame {
   checked: boolean;
   hits?: number;
   prize?: number;
+  result?: LotteryResult;
 }
 
-// Notificação
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  avatar?: string;
+  createdAt: string;
+  notifications: boolean;
+  games: UserGame[];
+}
+
+export interface NumberStats {
+  number: number;
+  frequency: number;
+  lastDraw: number;
+  delay: number; // Quantos sorteios sem aparecer
+  percentage: number;
+}
+
 export interface Notification {
   id: string;
   type: 'result' | 'win' | 'reminder' | 'system';
@@ -76,23 +87,6 @@ export interface Notification {
   createdAt: string;
   lottery?: LotteryType;
   concurso?: number;
-}
-
-// Estatísticas de números
-export interface NumberStats {
-  number: number;
-  frequency: number;
-  lastDraw: number;
-  delay: number;
-  percentage: number;
-}
-
-// Usuário
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
 }
 
 // Configurações de cada loteria
@@ -219,37 +213,19 @@ export const LOTTERY_CONFIGS: Record<LotteryType, LotteryConfig> = {
   }
 };
 
-// Lista de meses
 export const MONTHS = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
 ];
 
-// Lista de times (Timemania)
 export const TEAMS = [
-  'Flamengo/RJ', 'Corinthians/SP', 'São Paulo/SP', 'Palmeiras/SP', 'Santos/SP',
-  'Grêmio/RS', 'Internacional/RS', 'Cruzeiro/MG', 'Atlético/MG', 'Vasco/RJ',
-  'Botafogo/RJ', 'Fluminense/RJ', 'Bahia/BA', 'Sport/PE', 'Fortaleza/CE'
+  'ABC/RN', 'América/MG', 'América/RN', 'Atlético/GO', 'Atlético/MG', 'Atlético/PR',
+  'Avaí/SC', 'Bahia/BA', 'Botafogo/PB', 'Botafogo/RJ', 'Bragantino/SP', 'Ceará/CE',
+  'Chapecoense/SC', 'Corinthians/SP', 'Coritiba/PR', 'Criciúma/SC', 'Cruzeiro/MG',
+  'CSA/AL', 'Cuiabá/MT', 'Figueirense/SC', 'Flamengo/RJ', 'Fluminense/RJ',
+  'Fortaleza/CE', 'Goiás/GO', 'Grêmio/RS', 'Guarani/SP', 'Internacional/RS',
+  'Joinville/SC', 'Juventude/RS', 'Londrina/PR', 'Náutico/PE', 'Operário/PR',
+  'Palmeiras/SP', 'Paraná/PR', 'Paysandu/PA', 'Ponte Preta/SP', 'Portuguesa/SP',
+  'Remo/PA', 'Sampaio Corrêa/MA', 'Santa Cruz/PE', 'Santos/SP', 'São Caetano/SP',
+  'São Paulo/SP', 'Sport/PE', 'Treze/PB', 'Vila Nova/GO', 'Vitória/BA', 'Vasco/RJ'
 ];
-
-// Helper para formatar valores em Real
-export const formatCurrency = (value: number): string => {
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(value);
-};
-
-// Helper para formatar data
-export const formatDate = (dateString: string): string => {
-  try {
-    const [day, month, year] = dateString.split('/');
-    if (day && month && year) {
-      return dateString;
-    }
-    const date = new Date(dateString);
-    return date.toLocaleDateString('pt-BR');
-  } catch {
-    return dateString;
-  }
-};
